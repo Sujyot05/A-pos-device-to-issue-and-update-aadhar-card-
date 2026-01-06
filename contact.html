@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="Logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        /* Basic Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffffff, #f7f7f7);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Logo */
+        .logo {
+            width: 150px;
+            margin-top: 20px;
+        }
+
+        /* Heading */
+        h1 {
+            font-size: 36px;
+            color: black;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 80%;
+            max-width: 1200px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Contact Info Section */
+        .contact-info {
+            width: 45%;
+            text-align: left;
+            padding: 20px;
+            border-right: 2px solid #ddd;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info strong {
+            font-size: 22px;
+            color: #007bff;
+        }
+
+        /* Address & Phone Section */
+        .address {
+            font-size: 16px;
+            color: #555;
+            margin-top: 10px;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .phone {
+            font-size: 18px;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        .phone p {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        /* Map Section */
+        .map-container {
+            width: 50%;
+            height: 300px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            background: #333;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Email Button */
+        .email-btn {
+            background: #ffcc00;
+            color: #222;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .email-btn:hover {
+            background: #e6b800;
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .contact-info {
+                width: 100%;
+                text-align: center;
+                border-right: none;
+                border-bottom: 2px solid #ddd;
+                padding-bottom: 20px;
+            }
+
+            .map-container {
+                width: 100%;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="Logo.png" alt="Logo" class="logo">
+    <h1>SVCP Contact</h1>
+
+    <div class="container">
+        <div class="contact-info">
+            <p><strong>Contact Information</strong></p>
+            <div class="address">
+                <p>SVCPTEST OFFICE</p>
+                <p>MAHARASHTRA, 400001</p>
+            </div>
+            <div class="phone">
+                <p>📞 1900</p>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <!-- Replace with actual Google Maps embed URL -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d482634.0440892432!2d72.54925690663438!3d19.082262392685895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1741517981883!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <footer>
+        <p>For removal, mail us at:</p>
+        <a href="mailto:testpurposeforproject@gmail.com" class="email-btn">Contact Support</a>
+    </footer>
+
+    <script>
+        // Disable right-click
+        document.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+        });
+    </script>
+
+</body>
+</html>

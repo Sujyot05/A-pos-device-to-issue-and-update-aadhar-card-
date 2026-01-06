@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="Logo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offices</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .logo {
+            width: 100px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .pincode-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin-top: 20px;
+        }
+
+        .pincode-container input {
+            padding: 12px;
+            width: 220px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .pincode-container input:focus {
+            background: #fff;
+            color: #333;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .pincode-container button {
+            padding: 12px 20px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .pincode-container button:hover {
+            background: #e68900;
+        }
+
+        .error-message {
+            display: none;
+            color: #ff4d4d;
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .result-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            display: none;
+            margin-top: 20px;
+        }
+
+        .office-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .office-box {
+            width: 280px;
+            padding: 20px;
+            margin: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .office-box:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-8px);
+        }
+
+        .office-box strong {
+            font-size: 22px;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .office-box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="Logo.png" alt="Logo" class="logo">
+        <h1>SVCPTEST</h1>
+    </div>
+
+    <div class="pincode-container">
+        <label for="pincode">Enter your Pincode:</label>
+        <input type="text" id="pincode" placeholder="Enter Pincode" maxlength="6">
+        <button onclick="checkPincode()">Enter</button>
+    </div>
+
+    <div class="error-message" id="pincodeError">
+        <p>Please enter a valid 6-digit pincode.</p>
+    </div>
+
+    <div class="result-container" id="pincodeSuccess">
+        <p><strong id="stateName"></strong></p>
+        <div class="office-container" id="officeContainer"></div>
+    </div>
+
+    <script>
+        const stateMapping = {
+            "11": "Delhi", "12": "Haryana", "13": "Haryana",
+            "14": "Punjab", "15": "Punjab", "16": "Punjab",
+            "17": "Himachal Pradesh", "18": "Jammu & Kashmir", "19": "Jammu & Kashmir",
+            "20": "Uttar Pradesh", "21": "Uttar Pradesh", "22": "Uttar Pradesh",
+            "30": "Rajasthan", "31": "Rajasthan", "32": "Rajasthan",
+            "36": "Gujarat", "37": "Gujarat", "38": "Gujarat",
+            "40": "Maharashtra", "41": "Maharashtra", "42": "Maharashtra",
+            "45": "Madhya Pradesh", "46": "Madhya Pradesh",
+            "49": "Chhattisgarh", "50": "Andhra Pradesh",
+            "56": "Karnataka", "57": "Karnataka",
+            "60": "Tamil Nadu", "61": "Tamil Nadu",
+            "67": "Kerala", "68": "Kerala",
+            "70": "West Bengal", "71": "West Bengal",
+            "75": "Odisha", "76": "Odisha",
+            "78": "Assam", "79": "Northeast Region",
+            "80": "Bihar", "81": "Bihar",
+            "92": "Jharkhand"
+        };
+
+        function checkPincode() {
+            const pincode = document.getElementById('pincode').value;
+            const pincodeError = document.getElementById('pincodeError');
+            const pincodeSuccess = document.getElementById('pincodeSuccess');
+            const officeContainer = document.getElementById('officeContainer');
+            const stateName = document.getElementById('stateName');
+
+            pincodeError.style.display = "none";
+            pincodeSuccess.style.display = "none";
+            officeContainer.innerHTML = "";
+
+            if (pincode.length === 6) {
+                const firstTwoDigits = pincode.substring(0, 2);
+                const state = stateMapping[firstTwoDigits];
+
+                if (state) {
+                    stateName.innerHTML = `City: ${state} | Pincode: ${pincode}`;
+                    pincodeSuccess.style.display = "block";
+
+                    officeContainer.innerHTML = `
+                        <div class="office-box"><strong>SVCPTEST OFFICE - ${state}</strong><p>Pincode: ${pincode}</p></div>
+                        <div class="office-box"><strong>SVCPTEST OFFICE - ${state}</strong><p>Pincode: ${pincode}</p></div>
+                    `;
+                } else {
+                    pincodeError.style.display = "block";
+                }
+            } else {
+                pincodeError.style.display = "block";
+            }
+        }
+
+        document.addEventListener("contextmenu", e => e.preventDefault());
+    </script>
+
+</body>
+</html>

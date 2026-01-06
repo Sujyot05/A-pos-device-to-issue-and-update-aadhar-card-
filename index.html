@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVCPTEST</title>
+    <link rel="icon" href="Logo.png" type="image/png">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #000428, #004e92);
+            color: white;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 0 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar a:hover {
+            background: #ffeb3b;
+            color: #000;
+        }
+
+        .main-content {
+            text-align: center;
+            padding: 120px 20px 40px;
+        }
+
+        .header img {
+            max-width: 100px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0px 0px 10px #ffeb3b);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 0;
+            color: #ffeb3b;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0px 0px 10px #ffeb3b;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 15px;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 1.2rem;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-user { background-color: #28a745; color: white; }
+        .btn-admin { background-color: #ff5722; color: white; }
+        .btn-update { background-color: #007bff; color: white; }
+        .btn-employee { background-color: #9C27B0; color: white; }
+        
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .news-container {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            text-align: left;
+            backdrop-filter: blur(10px);
+        }
+
+        .news-container h2 {
+            color: #ffeb3b;
+            text-align: center;
+        }
+
+        .news-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .news-item:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="locate.html">Locate Center</a>
+        <a href="news.html">News</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <img src="Logo.png" alt="Logo">
+            <h1>SVCPTEST</h1>
+        </div>
+
+        <div class="container">
+            <h2>Internal Testing Only</h2>
+            <p>Unauthorized actions are strictly prohibited.</p>
+
+            <a href="login.php" class="btn btn-user">User Login</a>
+            <a href="admin.php" class="btn btn-admin">Admin Login</a>
+            <a href="update.php" class="btn btn-update">Check Status</a>
+            <a href="emp.php" class="btn btn-employee">Employee Login</a>
+        </div>
+
+        <div class="news-container">
+            <h2>Latest News & Updates</h2>
+            <div class="news-item">🚀 **New Feature:** Address updates now available via User Login.</div>
+            <div class="news-item">🔐 **Admin Update:** Fingerprint encryption added for security.</div>
+            <div class="news-item">🔺**Important Update** Website having some glitches we are working on it to make website work normal**Sorry for inconvinince* **</div>
+            <div class="news-item"> 🟢**Maintanace from 20/03/2025 to 25/03/2025** </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Developed by SVCP IT Department 🚀 | © 2025</p>
+    </div>
+
+<script>
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+</script>
+
+</body>
+</html>
